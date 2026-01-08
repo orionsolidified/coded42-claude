@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Code Background</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a1a;
+            color: white;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        #content {
+            position: relative;
+            z-index: 1;
+            min-height: 300vh;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00ffff, #4fc3f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .card h3 {
+            color: #00e5ff;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .features-section {
+            max-width: 800px;
+            margin: 6rem auto;
+            padding: 3rem;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .features-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #4fc3f7;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="content">
+        <header>
+            <h1>Futuristic Code</h1>
+            <p>A mesmerizing Three.js background featuring floating binary code, light streaks, circuit patterns, and glowing geometric shapes.</p>
+        </header>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Binary Particles</h3>
+                <p>Floating 0s and 1s drift across multiple depth layers, creating a sense of digital depth and movement.</p>
+            </div>
+            <div class="card">
+                <h3>Code Snippets</h3>
+                <p>Real programming code fragments float through the scene, adding authenticity to the tech aesthetic.</p>
+            </div>
+            <div class="card">
+                <h3>Light Streaks</h3>
+                <p>Horizontal cyan beams streak across the display, simulating data transmission and high-speed processing.</p>
+            </div>
+            <div class="card">
+                <h3>Circuit Patterns</h3>
+                <p>PCB-inspired circuit traces with glowing nodes create an electronic hardware vibe on the right side.</p>
+            </div>
+            <div class="card">
+                <h3>Geometric Shapes</h3>
+                <p>Glowing rectangles and squares float and rotate, adding structure and visual interest to the composition.</p>
+            </div>
+            <div class="card">
+                <h3>Bloom Effects</h3>
+                <p>Post-processing bloom creates soft glowing halos around bright elements for that signature sci-fi look.</p>
+            </div>
+        </div>
+
+        <section class="features-section">
+            <h2>Technical Features</h2>
+            <ul class="feature-list">
+                <li>WebGL 2.0 powered rendering</li>
+                <li>Smooth 60 FPS performance</li>
+                <li>Responsive design for all devices</li>
+                <li>Mouse parallax interaction</li>
+                <li>Optimized particle systems</li>
+                <li>Custom shader materials</li>
+                <li>Post-processing pipeline</li>
+                <li>Mobile-friendly optimizations</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>Scroll to experience the parallax effect</p>
+        </footer>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+        // Detect mobile for performance optimization
+        const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const particleMultiplier = isMobile ? 0.5 : 1;
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 30;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Post-processing
+        const composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            isMobile ? 0.3 : 0.5,  // strength
+            0.4,                    // radius
+            0.85                    // threshold
+        );
+        composer.addPass(bloomPass);
+
+        // ==========================================
+        // Layer 1: Gradient Background
+        // ==========================================
+        const bgGeometry = new THREE.PlaneGeometry(200, 200);
+        const bgMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                colorTop: { value: new THREE.Color(0x0d1b2a) },
+                colorBottom: { value: new THREE.Color(0x0a0a1a) }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform vec3 colorTop;
+                uniform vec3 colorBottom;
+                varying vec2 vUv;
+                void main() {
+                    gl_FragColor = vec4(mix(colorBottom, colorTop, vUv.y), 1.0);
+                }
+            `,
+            depthWrite: false
+        });
+        const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+        bgMesh.position.z = -50;
+        scene.add(bgMesh);
+
+        // ==========================================
+        // Layer 2: Binary Particle System
+        // ==========================================
+        function createBinaryTexture(digit) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#00ffff';
+            ctx.font = 'bold 48px Courier New, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(digit, 32, 32);
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+            return texture;
+        }
+
+        const binaryTexture0 = createBinaryTexture('0');
+        const binaryTexture1 = createBinaryTexture('1');
+
+        const binaryLayers = [
+            { zMin: -30, zMax: -20, count: Math.floor(100 * particleMultiplier), size: 0.3, opacity: 0.3, speed: 0.01 },
+            { zMin: -10, zMax: 0, count: Math.floor(80 * particleMultiplier), size: 0.5, opacity: 0.5, speed: 0.02 },
+            { zMin: 5, zMax: 15, count: Math.floor(50 * particleMultiplier), size: 0.8, opacity: 0.7, speed: 0.03 }
+        ];
+
+        const binaryParticles = [];
+
+        binaryLayers.forEach((layer, layerIndex) => {
+            const positions = [];
+            const particleData = [];
+
+            for (let i = 0; i < layer.count; i++) {
+                const x = (Math.random() - 0.5) * 80;
+                const y = (Math.random() - 0.5) * 60;
+                const z = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
+                positions.push(x, y, z);
+
+                particleData.push({
+                    originalX: x,
+                    originalY: y,
+                    speedY: layer.speed * (0.5 + Math.random()),
+                    swaySpeed: 0.5 + Math.random(),
+                    swayAmount: 0.5 + Math.random() * 0.5,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
+            const material = new THREE.PointsMaterial({
+                map: Math.random() > 0.5 ? binaryTexture0 : binaryTexture1,
+                size: layer.size,
+                transparent: true,
+                opacity: layer.opacity,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                sizeAttenuation: true
+            });
+
+            const points = new THREE.Points(geometry, material);
+            scene.add(points);
+
+            binaryParticles.push({
+                points,
+                layer,
+                particleData
+            });
+        });
+
+        // ==========================================
+        // Layer 3: Code Text Sprites
+        // ==========================================
+        const codeSnippets = [
+            'mirror_mod.use_x = True',
+            'operation = "MIRROR_X"',
+            'context.active_object',
+            'bpy.context.scene',
+            'modifier_mod',
+            'ob.select = 1',
+            'OPERATOR_CLASSES',
+            'active.modifiers',
+            'mirror_object = False',
+            'use_y = False',
+            'context.scene.objects',
+            'Selected + str(modifier)',
+            'bpy.context.object.ob',
+            'please select exactly',
+            'def execute(self):',
+            'return {"FINISHED"}'
+        ];
+
+        function createCodeSprite(text, fontSize) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.font = `${fontSize}px Courier New, monospace`;
+            const metrics = ctx.measureText(text);
+            canvas.width = Math.ceil(metrics.width) + 20;
+            canvas.height = fontSize + 20;
+
+            ctx.font = `${fontSize}px Courier New, monospace`;
+            ctx.fillStyle = '#4fc3f7';
+            ctx.fillText(text, 10, fontSize + 5);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+
+            const material = new THREE.SpriteMaterial({
+                map: texture,
+                transparent: true,
+                opacity: 0.4 + Math.random() * 0.4,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const sprite = new THREE.Sprite(material);
+            sprite.scale.set(canvas.width / 30, canvas.height / 30, 1);
+            return sprite;
+        }
+
+        const codeSprites = [];
+        const codeCount = Math.floor(18 * particleMultiplier);
+
+        for (let i = 0; i < codeCount; i++) {
+            const text = codeSnippets[i % codeSnippets.length];
+            const fontSize = 12 + Math.floor(Math.random() * 12);
+            const sprite = createCodeSprite(text, fontSize);
+
+            sprite.position.x = (Math.random() - 0.5) * 80;
+            sprite.position.y = (Math.random() - 0.5) * 50;
+            sprite.position.z = -15 + Math.random() * 20;
+
+            scene.add(sprite);
+
+            codeSprites.push({
+                sprite,
+                speedX: 0.005 + Math.random() * 0.01,
+                speedY: (Math.random() - 0.5) * 0.005,
+                oscillationSpeed: 0.5 + Math.random(),
+                oscillationAmount: 0.1 + Math.random() * 0.2,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // ==========================================
+        // Layer 4: Light Streaks
+        // ==========================================
+        const lightStreaks = [];
+        const streakCount = Math.floor(10 * particleMultiplier);
+
+        const streakMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                color: { value: new THREE.Color(0x00e5ff) },
+                opacity: { value: 0.8 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform vec3 color;
+                uniform float opacity;
+                varying vec2 vUv;
+                void main() {
+                    float alpha = smoothstep(0.0, 0.3, vUv.x) * smoothstep(1.0, 0.7, vUv.x);
+                    float glow = exp(-pow((vUv.y - 0.5) * 4.0, 2.0));
+                    gl_FragColor = vec4(color, alpha * opacity * glow);
+                }
+            `,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.DoubleSide
+        });
+
+        for (let i = 0; i < streakCount; i++) {
+            const length = 5 + Math.random() * 15;
+            const height = 0.05 + Math.random() * 0.15;
+            const geometry = new THREE.PlaneGeometry(length, height);
+            const material = streakMaterial.clone();
+            material.uniforms.opacity.value = 0.4 + Math.random() * 0.4;
+
+            const streak = new THREE.Mesh(geometry, material);
+            streak.position.x = -60 + Math.random() * 40;
+            streak.position.y = (Math.random() - 0.5) * 40;
+            streak.position.z = -5 + Math.random() * 15;
+
+            scene.add(streak);
+
+            lightStreaks.push({
+                mesh: streak,
+                speed: 0.1 + Math.random() * 0.4,
+                length
+            });
+        }
+
+        // ==========================================
+        // Layer 5: Circuit Board Pattern
+        // ==========================================
+        function createCircuitPattern() {
+            const group = new THREE.Group();
+
+            const lineMaterial = new THREE.LineBasicMaterial({
+                color: 0x1e88e5,
+                transparent: true,
+                opacity: 0.4
+            });
+
+            const nodeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00ffff,
+                transparent: true,
+                opacity: 0.8
+            });
+            const nodeGeometry = new THREE.CircleGeometry(0.15, 16);
+
+            // Create multiple circuit paths
+            for (let path = 0; path < 5; path++) {
+                const points = [];
+                let x = 20 + Math.random() * 15;
+                let y = -20 + Math.random() * 40;
+                points.push(new THREE.Vector3(x, y, 0));
+
+                // Create branching path
+                for (let i = 0; i < 8; i++) {
+                    const direction = Math.random() > 0.5;
+                    if (direction) {
+                        x += (Math.random() - 0.3) * 5;
+                    } else {
+                        y += (Math.random() - 0.5) * 5;
+                    }
+                    points.push(new THREE.Vector3(x, y, 0));
+
+                    // Add node at junction
+                    if (Math.random() > 0.5) {
+                        const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
+                        node.position.set(x, y, 0);
+                        group.add(node);
+                    }
+                }
+
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const line = new THREE.Line(geometry, lineMaterial.clone());
+                group.add(line);
+            }
+
+            return group;
+        }
+
+        const circuitGroup = createCircuitPattern();
+        circuitGroup.position.z = -5;
+        scene.add(circuitGroup);
+
+        // Store circuit nodes for animation
+        const circuitNodes = [];
+        circuitGroup.traverse((child) => {
+            if (child instanceof THREE.Mesh) {
+                circuitNodes.push(child);
+            }
+        });
+
+        // ==========================================
+        // Layer 6: Glowing Geometric Shapes
+        // ==========================================
+        const geometricShapes = [];
+        const shapeCount = Math.floor(8 * particleMultiplier);
+        const shapeColors = [0x00bcd4, 0x26c6da, 0x4dd0e1];
+
+        for (let i = 0; i < shapeCount; i++) {
+            const width = 1 + Math.random() * 3;
+            const height = 1 + Math.random() * 2;
+            const geometry = new THREE.PlaneGeometry(width, height);
+            const edges = new THREE.EdgesGeometry(geometry);
+
+            const color = shapeColors[Math.floor(Math.random() * shapeColors.length)];
+            const material = new THREE.LineBasicMaterial({
+                color: color,
+                transparent: true,
+                opacity: 0.6 + Math.random() * 0.3
+            });
+
+            const line = new THREE.LineSegments(edges, material);
+            line.position.x = (Math.random() - 0.5) * 60;
+            line.position.y = (Math.random() - 0.5) * 40;
+            line.position.z = -10 + Math.random() * 20;
+            line.rotation.z = Math.random() * Math.PI * 0.25;
+
+            scene.add(line);
+
+            geometricShapes.push({
+                mesh: line,
+                rotationSpeed: (Math.random() - 0.5) * 0.01,
+                floatSpeed: 0.3 + Math.random() * 0.5,
+                floatAmount: 0.5 + Math.random() * 0.5,
+                originalY: line.position.y,
+                phase: Math.random() * Math.PI * 2,
+                pulseSpeed: 0.5 + Math.random()
+            });
+        }
+
+        // ==========================================
+        // Layer 7: Bokeh Light Particles
+        // ==========================================
+        function createBokehTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+
+            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            gradient.addColorStop(0.2, 'rgba(224, 255, 255, 0.8)');
+            gradient.addColorStop(0.5, 'rgba(200, 255, 255, 0.3)');
+            gradient.addColorStop(1, 'rgba(200, 255, 255, 0)');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 64, 64);
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        const bokehTexture = createBokehTexture();
+        const bokehParticles = [];
+        const bokehCount = Math.floor(25 * particleMultiplier);
+
+        const bokehPositions = [];
+        const bokehSizes = [];
+        const bokehData = [];
+
+        for (let i = 0; i < bokehCount; i++) {
+            const x = (Math.random() - 0.5) * 80;
+            const y = (Math.random() - 0.5) * 50;
+            const z = -30 + Math.random() * 50;
+            bokehPositions.push(x, y, z);
+
+            const size = 0.5 + Math.random() * 1.5;
+            bokehSizes.push(size);
+
+            bokehData.push({
+                originalX: x,
+                originalY: y,
+                driftSpeedX: (Math.random() - 0.5) * 0.01,
+                driftSpeedY: (Math.random() - 0.5) * 0.01,
+                pulseSpeed: 0.5 + Math.random(),
+                pulseAmount: 0.2 + Math.random() * 0.3,
+                phase: Math.random() * Math.PI * 2,
+                baseSize: size
+            });
+        }
+
+        const bokehGeometry = new THREE.BufferGeometry();
+        bokehGeometry.setAttribute('position', new THREE.Float32BufferAttribute(bokehPositions, 3));
+        bokehGeometry.setAttribute('size', new THREE.Float32BufferAttribute(bokehSizes, 1));
+
+        const bokehMaterial = new THREE.PointsMaterial({
+            map: bokehTexture,
+            size: 2,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true
+        });
+
+        const bokehPoints = new THREE.Points(bokehGeometry, bokehMaterial);
+        scene.add(bokehPoints);
+
+        // ==========================================
+        // Mouse Interaction
+        // ==========================================
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // ==========================================
+        // Animation Loop
+        // ==========================================
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = performance.now() * 0.001;
+
+            // Smooth mouse following
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+
+            // Camera parallax
+            camera.position.x = mouseX * 2;
+            camera.position.y = mouseY * 2;
+            camera.lookAt(0, 0, 0);
+
+            // Update binary particles
+            binaryParticles.forEach(({ points, layer, particleData }) => {
+                const positions = points.geometry.attributes.position.array;
+
+                for (let i = 0; i < particleData.length; i++) {
+                    const data = particleData[i];
+                    const idx = i * 3;
+
+                    // Upward drift
+                    positions[idx + 1] += data.speedY;
+
+                    // Horizontal sway
+                    positions[idx] = data.originalX + Math.sin(time * data.swaySpeed + data.phase) * data.swayAmount;
+
+                    // Reset when out of bounds
+                    if (positions[idx + 1] > 35) {
+                        positions[idx + 1] = -35;
+                        data.originalX = (Math.random() - 0.5) * 80;
+                        positions[idx] = data.originalX;
+                    }
+                }
+
+                points.geometry.attributes.position.needsUpdate = true;
+            });
+
+            // Update code sprites
+            codeSprites.forEach(({ sprite, speedX, speedY, oscillationSpeed, oscillationAmount, phase }) => {
+                sprite.position.x += speedX;
+                sprite.position.y += Math.sin(time * oscillationSpeed + phase) * oscillationAmount * 0.1;
+
+                // Wrap around
+                if (sprite.position.x > 50) {
+                    sprite.position.x = -50;
+                    sprite.position.y = (Math.random() - 0.5) * 50;
+                }
+            });
+
+            // Update light streaks
+            lightStreaks.forEach(({ mesh, speed, length }) => {
+                mesh.position.x += speed;
+
+                // Reset when off screen
+                if (mesh.position.x > 60) {
+                    mesh.position.x = -60 - length;
+                    mesh.position.y = (Math.random() - 0.5) * 40;
+                }
+            });
+
+            // Update circuit nodes (pulse effect)
+            circuitNodes.forEach((node, i) => {
+                const pulse = 0.5 + 0.5 * Math.sin(time * 2 + i * 0.5);
+                node.material.opacity = 0.4 + pulse * 0.6;
+                node.scale.setScalar(0.8 + pulse * 0.4);
+            });
+
+            // Update geometric shapes
+            geometricShapes.forEach(({ mesh, rotationSpeed, floatSpeed, floatAmount, originalY, phase, pulseSpeed }) => {
+                mesh.rotation.z += rotationSpeed;
+                mesh.position.y = originalY + Math.sin(time * floatSpeed + phase) * floatAmount;
+
+                // Opacity pulse
+                const pulse = 0.6 + 0.3 * Math.sin(time * pulseSpeed + phase);
+                mesh.material.opacity = pulse;
+            });
+
+            // Update bokeh particles
+            const bokehPositions = bokehPoints.geometry.attributes.position.array;
+
+            bokehData.forEach((data, i) => {
+                const idx = i * 3;
+
+                // Slow drift
+                bokehPositions[idx] += data.driftSpeedX;
+                bokehPositions[idx + 1] += data.driftSpeedY;
+
+                // Wrap around
+                if (bokehPositions[idx] > 45) bokehPositions[idx] = -45;
+                if (bokehPositions[idx] < -45) bokehPositions[idx] = 45;
+                if (bokehPositions[idx + 1] > 30) bokehPositions[idx + 1] = -30;
+                if (bokehPositions[idx + 1] < -30) bokehPositions[idx + 1] = 30;
+            });
+
+            bokehPoints.geometry.attributes.position.needsUpdate = true;
+
+            // Size/opacity pulsing for bokeh (overall effect)
+            const bokehPulse = 0.5 + 0.2 * Math.sin(time * 0.5);
+            bokehMaterial.opacity = bokehPulse;
+
+            // Render
+            composer.render();
+        }
+
+        // ==========================================
+        // Window Resize Handler
+        // ==========================================
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+            composer.setSize(width, height);
+            bloomPass.resolution.set(width, height);
+        });
+
+        // Start animation
+        animate();
+    </script>
+</body>
+</html>
