@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futuristic Code Background</title>
+    <title>Coded42 LLC - Dreaming in Codes</title>
     <style>
         * {
             margin: 0;
@@ -14,8 +14,8 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow-x: hidden;
-            background: #0a0a1a;
-            color: white;
+            background: #030810;
+            color: #ffffff;
         }
 
         #canvas-container {
@@ -30,181 +30,52 @@
         #content {
             position: relative;
             z-index: 1;
-            min-height: 300vh;
-            padding: 2rem;
-        }
-
-        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 4rem 2rem;
-            max-width: 800px;
-            margin: 0 auto;
         }
 
-        header h1 {
-            font-size: 3.5rem;
-            font-weight: 300;
-            letter-spacing: 0.2em;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #00ffff, #4fc3f7);
+        .company-name {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #ffffff, #00ffff, #ffffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
         }
 
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.8;
-            line-height: 1.6;
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 1rem;
-        }
-
-        .card {
-            background: rgba(10, 10, 26, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 2rem;
-            border: 1px solid rgba(0, 255, 255, 0.1);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 255, 255, 0.3);
-        }
-
-        .card h3 {
-            color: #00e5ff;
-            margin-bottom: 1rem;
+        .tagline {
             font-size: 1.4rem;
-        }
-
-        .card p {
-            opacity: 0.8;
-            line-height: 1.6;
-        }
-
-        .features-section {
-            max-width: 800px;
-            margin: 6rem auto;
-            padding: 3rem;
-            background: rgba(10, 10, 26, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(0, 255, 255, 0.1);
-        }
-
-        .features-section h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #4fc3f7;
-        }
-
-        .feature-list {
-            list-style: none;
-        }
-
-        .feature-list li {
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .feature-list li:last-child {
-            border-bottom: none;
-        }
-
-        .feature-list li::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: #00ffff;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #00ffff;
-        }
-
-        footer {
-            text-align: center;
-            padding: 4rem 2rem;
-            opacity: 0.6;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: lowercase;
+            color: rgba(0, 255, 255, 0.8);
+            font-style: italic;
         }
 
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
+            .company-name {
+                font-size: 2.5rem;
             }
-
-            .card-grid {
-                grid-template-columns: 1fr;
+            .tagline {
+                font-size: 1rem;
+                letter-spacing: 0.2em;
             }
         }
     </style>
 </head>
 <body>
     <div id="canvas-container"></div>
-
+    
     <div id="content">
-        <header>
-            <h1>Futuristic Code</h1>
-            <p>A mesmerizing Three.js background featuring floating binary code, light streaks, circuit patterns, and glowing geometric shapes.</p>
-        </header>
-
-        <div class="card-grid">
-            <div class="card">
-                <h3>Binary Particles</h3>
-                <p>Floating 0s and 1s drift across multiple depth layers, creating a sense of digital depth and movement.</p>
-            </div>
-            <div class="card">
-                <h3>Code Snippets</h3>
-                <p>Real programming code fragments float through the scene, adding authenticity to the tech aesthetic.</p>
-            </div>
-            <div class="card">
-                <h3>Light Streaks</h3>
-                <p>Horizontal cyan beams streak across the display, simulating data transmission and high-speed processing.</p>
-            </div>
-            <div class="card">
-                <h3>Circuit Patterns</h3>
-                <p>PCB-inspired circuit traces with glowing nodes create an electronic hardware vibe on the right side.</p>
-            </div>
-            <div class="card">
-                <h3>Geometric Shapes</h3>
-                <p>Glowing rectangles and squares float and rotate, adding structure and visual interest to the composition.</p>
-            </div>
-            <div class="card">
-                <h3>Bloom Effects</h3>
-                <p>Post-processing bloom creates soft glowing halos around bright elements for that signature sci-fi look.</p>
-            </div>
-        </div>
-
-        <section class="features-section">
-            <h2>Technical Features</h2>
-            <ul class="feature-list">
-                <li>WebGL 2.0 powered rendering</li>
-                <li>Smooth 60 FPS performance</li>
-                <li>Responsive design for all devices</li>
-                <li>Mouse parallax interaction</li>
-                <li>Optimized particle systems</li>
-                <li>Custom shader materials</li>
-                <li>Post-processing pipeline</li>
-                <li>Mobile-friendly optimizations</li>
-            </ul>
-        </section>
-
-        <footer>
-            <p>Scroll to experience the parallax effect</p>
-        </footer>
+        <h1 class="company-name">Coded42 LLC</h1>
+        <p class="tagline">dreaming in codes</p>
     </div>
 
     <script type="importmap">
@@ -222,437 +93,516 @@
         import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
         import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-        // Detect mobile for performance optimization
-        const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const particleMultiplier = isMobile ? 0.5 : 1;
+        // Detect mobile
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const qualityMultiplier = isMobile ? 0.6 : 1;
 
         // Scene setup
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 30;
+        scene.background = new THREE.Color(0x030810);
+        
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 50);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
         document.getElementById('canvas-container').appendChild(renderer.domElement);
 
         // Post-processing
         const composer = new EffectComposer(renderer);
-        const renderPass = new RenderPass(scene, camera);
-        composer.addPass(renderPass);
+        composer.addPass(new RenderPass(scene, camera));
 
         const bloomPass = new UnrealBloomPass(
             new THREE.Vector2(window.innerWidth, window.innerHeight),
-            isMobile ? 0.3 : 0.5,  // strength
-            0.4,                    // radius
-            0.85                    // threshold
+            1.5,
+            0.4,
+            0.1
         );
         composer.addPass(bloomPass);
 
-        // ==========================================
-        // Layer 1: Gradient Background
-        // ==========================================
-        const bgGeometry = new THREE.PlaneGeometry(200, 200);
-        const bgMaterial = new THREE.ShaderMaterial({
-            uniforms: {
-                colorTop: { value: new THREE.Color(0x0d1b2a) },
-                colorBottom: { value: new THREE.Color(0x0a0a1a) }
-            },
-            vertexShader: `
-                varying vec2 vUv;
-                void main() {
-                    vUv = uv;
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                }
-            `,
-            fragmentShader: `
-                uniform vec3 colorTop;
-                uniform vec3 colorBottom;
-                varying vec2 vUv;
-                void main() {
-                    gl_FragColor = vec4(mix(colorBottom, colorTop, vUv.y), 1.0);
-                }
-            `,
-            depthWrite: false
-        });
-        const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
-        bgMesh.position.z = -50;
-        scene.add(bgMesh);
+        // ============================================
+        // CODE SNIPPETS DATA (for left side)
+        // ============================================
+        const codeLines = [
+            { text: 'py.context.active_object.modifiers', indent: 0, blur: true },
+            { text: 'mirror object to mirror_ob:', indent: 0, blur: true },
+            { text: 'mirror_mod.mirror_object = false_only', indent: 0, blur: true },
+            { text: '', indent: 0 },
+            { text: 'operation = "MIRROR_X":', indent: 0, blur: false },
+            { text: 'mirror_mod.use_x = True', indent: 1, blur: false },
+            { text: 'mirror_mod.use_y = False', indent: 1, blur: false },
+            { text: 'mirror_mod.use_z = False', indent: 1, blur: false },
+            { text: '', indent: 0 },
+            { text: 'operation = "MIRROR_Y":', indent: 0, blur: false },
+            { text: 'mirror_mod.use_x = False', indent: 1, blur: false },
+            { text: 'mirror_mod.use_y = True', indent: 1, blur: false },
+            { text: 'mirror_mod.use_z = False', indent: 1, blur: false },
+            { text: '', indent: 0 },
+            { text: 'operation = "MIRROR_Z":', indent: 0, blur: false },
+            { text: 'mirror_mod.use_x = False', indent: 1, blur: false },
+            { text: 'mirror_mod.use_y = False', indent: 1, blur: false },
+            { text: 'mirror_mod.use_z = True', indent: 1, blur: false },
+            { text: '', indent: 0 },
+            { text: 'selection at the end    add', indent: 0, blur: false },
+            { text: '_ob.select= 1', indent: 1, blur: false },
+            { text: 'er_ob.select=1', indent: 1, blur: false },
+            { text: 'ntext.scene.objects.active.modifiers.', indent: 0, blur: false },
+            { text: '"Selected" + str(modifier_mod") + stVir(alaer_m', indent: 1, blur: false },
+            { text: 'lrror_ob.select = 0', indent: 1, blur: false },
+            { text: 'bpy.context.Soext_object.ob', indent: 1, blur: false },
+            { text: 'ta.objectsjomenames1:to)', indent: 1, blur: true },
+            { text: '', indent: 0 },
+            { text: 'int("please select exactly one object"), Disable', indent: 0, blur: true },
+            { text: '--- OPERATOR CLASSES ---', indent: 4, blur: false },
+            { text: '', indent: 0 },
+            { text: 'es.Operator):', indent: 0, blur: true },
+            { text: 'X mirror to the selected trdy to tegelegi', indent: 1, blur: true },
+            { text: 'ject.mirror_mirror_x"', indent: 1, blur: true },
+            { text: 'rror X"', indent: 1, blur: true },
+            { text: '', indent: 0 },
+            { text: 'context):', indent: 0, blur: true },
+            { text: 'ext.active_object is not modifiers => bpy.conext.', indent: 1, blur: true },
+        ];
 
-        // ==========================================
-        // Layer 2: Binary Particle System
-        // ==========================================
-        function createBinaryTexture(digit) {
+        // ============================================
+        // LEFT SIDE: Code Editor Text
+        // ============================================
+        function createCodeEditorTexture() {
             const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
+            const width = 800;
+            const height = 1200;
+            canvas.width = width;
+            canvas.height = height;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#00ffff';
-            ctx.font = 'bold 48px Courier New, monospace';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(digit, 32, 32);
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.needsUpdate = true;
-            return texture;
+
+            // Transparent background
+            ctx.clearRect(0, 0, width, height);
+
+            const fontSize = 18;
+            const lineHeight = 28;
+            ctx.font = `${fontSize}px 'Courier New', monospace`;
+
+            let y = 40;
+            codeLines.forEach((line, index) => {
+                if (line.text === '') {
+                    y += lineHeight * 0.5;
+                    return;
+                }
+
+                const x = 20 + line.indent * 20;
+                
+                // Color based on content
+                let color;
+                if (line.text.includes('=')) {
+                    if (line.text.includes('True')) {
+                        color = '#4fc3f7'; // Cyan for True
+                    } else if (line.text.includes('False')) {
+                        color = '#e0a030'; // Orange for False
+                    } else {
+                        color = '#e8b830'; // Yellow for assignments
+                    }
+                } else if (line.text.includes('operation') || line.text.includes('MIRROR')) {
+                    color = '#f0c040'; // Bright yellow for operations
+                } else if (line.text.includes('OPERATOR')) {
+                    color = '#80d0ff'; // Light blue for headers
+                } else {
+                    color = '#d0a020'; // Default orange-yellow
+                }
+
+                // Apply blur effect via opacity
+                const opacity = line.blur ? 0.3 : 0.85;
+                ctx.globalAlpha = opacity;
+                ctx.fillStyle = color;
+                ctx.fillText(line.text, x, y);
+
+                y += lineHeight;
+            });
+
+            ctx.globalAlpha = 1;
+            return new THREE.CanvasTexture(canvas);
         }
 
-        const binaryTexture0 = createBinaryTexture('0');
-        const binaryTexture1 = createBinaryTexture('1');
-
-        const binaryLayers = [
-            { zMin: -30, zMax: -20, count: Math.floor(100 * particleMultiplier), size: 0.3, opacity: 0.3, speed: 0.01 },
-            { zMin: -10, zMax: 0, count: Math.floor(80 * particleMultiplier), size: 0.5, opacity: 0.5, speed: 0.02 },
-            { zMin: 5, zMax: 15, count: Math.floor(50 * particleMultiplier), size: 0.8, opacity: 0.7, speed: 0.03 }
-        ];
-
-        const binaryParticles = [];
-
-        binaryLayers.forEach((layer, layerIndex) => {
-            const positions = [];
-            const particleData = [];
-
-            for (let i = 0; i < layer.count; i++) {
-                const x = (Math.random() - 0.5) * 80;
-                const y = (Math.random() - 0.5) * 60;
-                const z = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
-                positions.push(x, y, z);
-
-                particleData.push({
-                    originalX: x,
-                    originalY: y,
-                    speedY: layer.speed * (0.5 + Math.random()),
-                    swaySpeed: 0.5 + Math.random(),
-                    swayAmount: 0.5 + Math.random() * 0.5,
-                    phase: Math.random() * Math.PI * 2
-                });
-            }
-
-            const geometry = new THREE.BufferGeometry();
-            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-
-            const material = new THREE.PointsMaterial({
-                map: Math.random() > 0.5 ? binaryTexture0 : binaryTexture1,
-                size: layer.size,
-                transparent: true,
-                opacity: layer.opacity,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false,
-                sizeAttenuation: true
-            });
-
-            const points = new THREE.Points(geometry, material);
-            scene.add(points);
-
-            binaryParticles.push({
-                points,
-                layer,
-                particleData
-            });
+        const codeTexture = createCodeEditorTexture();
+        const codeMaterial = new THREE.SpriteMaterial({
+            map: codeTexture,
+            transparent: true,
+            opacity: 0.95,
+            depthWrite: false
         });
 
-        // ==========================================
-        // Layer 3: Code Text Sprites
-        // ==========================================
-        const codeSnippets = [
-            'mirror_mod.use_x = True',
-            'operation = "MIRROR_X"',
-            'context.active_object',
-            'bpy.context.scene',
-            'modifier_mod',
-            'ob.select = 1',
-            'OPERATOR_CLASSES',
-            'active.modifiers',
-            'mirror_object = False',
-            'use_y = False',
-            'context.scene.objects',
-            'Selected + str(modifier)',
-            'bpy.context.object.ob',
-            'please select exactly',
-            'def execute(self):',
-            'return {"FINISHED"}'
+        const codeSprite = new THREE.Sprite(codeMaterial);
+        codeSprite.scale.set(40, 60, 1);
+        codeSprite.position.set(-35, 5, -5);
+        scene.add(codeSprite);
+
+        // Blurred foreground code (bottom left)
+        const codeSpriteBlur = new THREE.Sprite(codeMaterial.clone());
+        codeSpriteBlur.material.opacity = 0.25;
+        codeSpriteBlur.scale.set(35, 50, 1);
+        codeSpriteBlur.position.set(-40, -25, 20);
+        scene.add(codeSpriteBlur);
+
+        // ============================================
+        // CENTER: Horizontal Light Beams
+        // ============================================
+        function createLightBeam(length, thickness, intensity) {
+            const geometry = new THREE.PlaneGeometry(length, thickness);
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    color1: { value: new THREE.Color(0x00ffff) },
+                    color2: { value: new THREE.Color(0xffffff) },
+                    intensity: { value: intensity }
+                },
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 color1;
+                    uniform vec3 color2;
+                    uniform float intensity;
+                    varying vec2 vUv;
+                    void main() {
+                        float dist = abs(vUv.y - 0.5) * 2.0;
+                        float alpha = (1.0 - dist) * intensity;
+                        alpha *= smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
+                        vec3 color = mix(color2, color1, dist);
+                        gl_FragColor = vec4(color, alpha);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                side: THREE.DoubleSide
+            });
+
+            return new THREE.Mesh(geometry, material);
+        }
+
+        // Main light beams
+        const beamConfigs = [
+            { y: 12, z: 0, length: 120, thickness: 3, intensity: 0.8 },
+            { y: 8, z: 2, length: 100, thickness: 2, intensity: 0.6 },
+            { y: 4, z: -2, length: 110, thickness: 2.5, intensity: 0.7 },
+            { y: -2, z: 1, length: 90, thickness: 1.5, intensity: 0.5 },
+            { y: -8, z: -1, length: 100, thickness: 2, intensity: 0.55 },
+            { y: -14, z: 3, length: 80, thickness: 1.5, intensity: 0.4 },
         ];
 
-        function createCodeSprite(text, fontSize) {
+        const lightBeams = [];
+        beamConfigs.forEach(config => {
+            const beam = createLightBeam(config.length, config.thickness, config.intensity);
+            beam.position.set(0, config.y, config.z);
+            beam.userData.baseY = config.y;
+            beam.userData.speed = 0.2 + Math.random() * 0.3;
+            scene.add(beam);
+            lightBeams.push(beam);
+        });
+
+        // ============================================
+        // CENTER: Lens Flare / Bright Spots
+        // ============================================
+        function createFlareTexture() {
             const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
             const ctx = canvas.getContext('2d');
-            ctx.font = `${fontSize}px Courier New, monospace`;
-            const metrics = ctx.measureText(text);
-            canvas.width = Math.ceil(metrics.width) + 20;
-            canvas.height = fontSize + 20;
 
-            ctx.font = `${fontSize}px Courier New, monospace`;
-            ctx.fillStyle = '#4fc3f7';
-            ctx.fillText(text, 10, fontSize + 5);
+            const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            gradient.addColorStop(0.1, 'rgba(200, 255, 255, 0.9)');
+            gradient.addColorStop(0.3, 'rgba(0, 255, 255, 0.4)');
+            gradient.addColorStop(0.6, 'rgba(0, 200, 255, 0.1)');
+            gradient.addColorStop(1, 'rgba(0, 100, 200, 0)');
 
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.needsUpdate = true;
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 128, 128);
 
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        const flareTexture = createFlareTexture();
+        const flarePositions = [
+            { x: 15, y: 10, z: 5, size: 8 },
+            { x: 25, y: 5, z: 3, size: 6 },
+            { x: -5, y: 8, z: 4, size: 5 },
+            { x: 30, y: -5, z: 2, size: 7 },
+            { x: 20, y: 15, z: 6, size: 4 },
+            { x: 35, y: 0, z: 4, size: 5 },
+        ];
+
+        const flares = [];
+        flarePositions.forEach(pos => {
             const material = new THREE.SpriteMaterial({
-                map: texture,
+                map: flareTexture,
                 transparent: true,
-                opacity: 0.4 + Math.random() * 0.4,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
             });
-
             const sprite = new THREE.Sprite(material);
-            sprite.scale.set(canvas.width / 30, canvas.height / 30, 1);
-            return sprite;
-        }
-
-        const codeSprites = [];
-        const codeCount = Math.floor(18 * particleMultiplier);
-
-        for (let i = 0; i < codeCount; i++) {
-            const text = codeSnippets[i % codeSnippets.length];
-            const fontSize = 12 + Math.floor(Math.random() * 12);
-            const sprite = createCodeSprite(text, fontSize);
-
-            sprite.position.x = (Math.random() - 0.5) * 80;
-            sprite.position.y = (Math.random() - 0.5) * 50;
-            sprite.position.z = -15 + Math.random() * 20;
-
+            sprite.position.set(pos.x, pos.y, pos.z);
+            sprite.scale.set(pos.size, pos.size, 1);
+            sprite.userData.baseSize = pos.size;
             scene.add(sprite);
-
-            codeSprites.push({
-                sprite,
-                speedX: 0.005 + Math.random() * 0.01,
-                speedY: (Math.random() - 0.5) * 0.005,
-                oscillationSpeed: 0.5 + Math.random(),
-                oscillationAmount: 0.1 + Math.random() * 0.2,
-                phase: Math.random() * Math.PI * 2
-            });
-        }
-
-        // ==========================================
-        // Layer 4: Light Streaks
-        // ==========================================
-        const lightStreaks = [];
-        const streakCount = Math.floor(10 * particleMultiplier);
-
-        const streakMaterial = new THREE.ShaderMaterial({
-            uniforms: {
-                color: { value: new THREE.Color(0x00e5ff) },
-                opacity: { value: 0.8 }
-            },
-            vertexShader: `
-                varying vec2 vUv;
-                void main() {
-                    vUv = uv;
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                }
-            `,
-            fragmentShader: `
-                uniform vec3 color;
-                uniform float opacity;
-                varying vec2 vUv;
-                void main() {
-                    float alpha = smoothstep(0.0, 0.3, vUv.x) * smoothstep(1.0, 0.7, vUv.x);
-                    float glow = exp(-pow((vUv.y - 0.5) * 4.0, 2.0));
-                    gl_FragColor = vec4(color, alpha * opacity * glow);
-                }
-            `,
-            transparent: true,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-            side: THREE.DoubleSide
+            flares.push(sprite);
         });
 
-        for (let i = 0; i < streakCount; i++) {
-            const length = 5 + Math.random() * 15;
-            const height = 0.05 + Math.random() * 0.15;
-            const geometry = new THREE.PlaneGeometry(length, height);
-            const material = streakMaterial.clone();
-            material.uniforms.opacity.value = 0.4 + Math.random() * 0.4;
+        // ============================================
+        // RIGHT SIDE: Binary Numbers (Large)
+        // ============================================
+        function createBinaryTexture(text, fontSize, color) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+            const metrics = ctx.measureText(text);
+            canvas.width = metrics.width + 20;
+            canvas.height = fontSize + 20;
 
-            const streak = new THREE.Mesh(geometry, material);
-            streak.position.x = -60 + Math.random() * 40;
-            streak.position.y = (Math.random() - 0.5) * 40;
-            streak.position.z = -5 + Math.random() * 15;
+            ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+            ctx.fillStyle = color;
+            ctx.fillText(text, 10, fontSize);
 
-            scene.add(streak);
-
-            lightStreaks.push({
-                mesh: streak,
-                speed: 0.1 + Math.random() * 0.4,
-                length
-            });
+            return new THREE.CanvasTexture(canvas);
         }
 
-        // ==========================================
-        // Layer 5: Circuit Board Pattern
-        // ==========================================
-        function createCircuitPattern() {
+        const binaryData = [
+            // Far right, large
+            { text: '0   10', x: 45, y: 18, z: -15, size: 80, opacity: 0.3 },
+            { text: '0  10  1', x: 42, y: 8, z: -10, size: 70, opacity: 0.5 },
+            { text: '10   1  0', x: 40, y: -2, z: -8, size: 65, opacity: 0.6 },
+            { text: '0 10 1 0', x: 38, y: -12, z: -5, size: 60, opacity: 0.7 },
+            
+            // Middle right
+            { text: '0  1 0  1  0', x: 30, y: 5, z: 0, size: 50, opacity: 0.8 },
+            { text: '1 0  1  0', x: 28, y: -5, z: 2, size: 45, opacity: 0.85 },
+            
+            // Foreground (blurred effect via opacity)
+            { text: '0  10  1  0', x: 20, y: -18, z: 15, size: 55, opacity: 0.25 },
+            { text: '0  1 0  1 0', x: 25, y: -25, z: 20, size: 50, opacity: 0.2 },
+            
+            // Background
+            { text: '0  10  1 0  1', x: 50, y: 0, z: -20, size: 90, opacity: 0.2 },
+        ];
+
+        const binarySprites = [];
+        binaryData.forEach(data => {
+            const texture = createBinaryTexture(data.text, data.size, '#00ffff');
+            const material = new THREE.SpriteMaterial({
+                map: texture,
+                transparent: true,
+                opacity: data.opacity,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const sprite = new THREE.Sprite(material);
+            sprite.position.set(data.x, data.y, data.z);
+            
+            const aspect = texture.image.width / texture.image.height;
+            sprite.scale.set(data.size * aspect / 10, data.size / 10, 1);
+            
+            scene.add(sprite);
+            binarySprites.push(sprite);
+        });
+
+        // ============================================
+        // RIGHT SIDE: Stacked 3D Data Blocks
+        // ============================================
+        function createDataBlock(width, height, depth) {
+            const group = new THREE.Group();
+
+            // Main block (wireframe)
+            const geometry = new THREE.BoxGeometry(width, height, depth);
+            const edges = new THREE.EdgesGeometry(geometry);
+            const lineMaterial = new THREE.LineBasicMaterial({
+                color: 0x00d4ff,
+                transparent: true,
+                opacity: 0.8
+            });
+            const wireframe = new THREE.LineSegments(edges, lineMaterial);
+            group.add(wireframe);
+
+            // Inner glow planes
+            const planeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x004455,
+                transparent: true,
+                opacity: 0.15,
+                side: THREE.DoubleSide
+            });
+
+            // Front face
+            const frontPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(width * 0.9, height * 0.9),
+                planeMaterial
+            );
+            frontPlane.position.z = depth / 2 - 0.01;
+            group.add(frontPlane);
+
+            return group;
+        }
+
+        const dataBlocks = [];
+        const blockConfigs = [
+            { x: 32, y: 8, z: 0, w: 8, h: 3, d: 2, rotY: -0.3 },
+            { x: 34, y: 4, z: 2, w: 10, h: 2.5, d: 1.5, rotY: -0.25 },
+            { x: 30, y: 0, z: -2, w: 12, h: 3, d: 2, rotY: -0.35 },
+            { x: 33, y: -4, z: 1, w: 9, h: 2, d: 1.5, rotY: -0.3 },
+            { x: 35, y: -8, z: 3, w: 7, h: 2.5, d: 2, rotY: -0.2 },
+            { x: 28, y: 12, z: -3, w: 6, h: 2, d: 1.5, rotY: -0.4 },
+            // Foreground blocks (more transparent)
+            { x: 25, y: -2, z: 12, w: 10, h: 3, d: 2, rotY: -0.2, opacity: 0.3 },
+            { x: 22, y: 5, z: 15, w: 8, h: 2.5, d: 1.5, rotY: -0.15, opacity: 0.25 },
+        ];
+
+        blockConfigs.forEach(config => {
+            const block = createDataBlock(config.w, config.h, config.d);
+            block.position.set(config.x, config.y, config.z);
+            block.rotation.y = config.rotY;
+            
+            if (config.opacity) {
+                block.children.forEach(child => {
+                    if (child.material) {
+                        child.material.opacity *= config.opacity / 0.8;
+                    }
+                });
+            }
+            
+            block.userData.baseY = config.y;
+            scene.add(block);
+            dataBlocks.push(block);
+        });
+
+        // ============================================
+        // RIGHT SIDE: Circuit Board Pattern
+        // ============================================
+        function createCircuitBoard() {
             const group = new THREE.Group();
 
             const lineMaterial = new THREE.LineBasicMaterial({
-                color: 0x1e88e5,
+                color: 0x1565c0,
                 transparent: true,
-                opacity: 0.4
+                opacity: 0.6
             });
 
             const nodeMaterial = new THREE.MeshBasicMaterial({
                 color: 0x00ffff,
                 transparent: true,
-                opacity: 0.8
+                opacity: 0.9
             });
-            const nodeGeometry = new THREE.CircleGeometry(0.15, 16);
 
-            // Create multiple circuit paths
-            for (let path = 0; path < 5; path++) {
-                const points = [];
-                let x = 20 + Math.random() * 15;
-                let y = -20 + Math.random() * 40;
-                points.push(new THREE.Vector3(x, y, 0));
+            const nodeGeometry = new THREE.CircleGeometry(0.2, 16);
 
-                // Create branching path
-                for (let i = 0; i < 8; i++) {
-                    const direction = Math.random() > 0.5;
-                    if (direction) {
-                        x += (Math.random() - 0.3) * 5;
-                    } else {
-                        y += (Math.random() - 0.5) * 5;
-                    }
-                    points.push(new THREE.Vector3(x, y, 0));
+            // Create structured circuit lines
+            const circuits = [
+                // Vertical main lines
+                { points: [[0, 20], [0, -20]], hasNodes: [0, 1] },
+                { points: [[4, 15], [4, -15]], hasNodes: [0, 1] },
+                { points: [[8, 18], [8, -18]], hasNodes: [0, 1] },
+                
+                // Horizontal connections
+                { points: [[0, 10], [8, 10]], hasNodes: [] },
+                { points: [[0, 5], [4, 5]], hasNodes: [] },
+                { points: [[4, 0], [8, 0]], hasNodes: [] },
+                { points: [[0, -5], [8, -5]], hasNodes: [] },
+                { points: [[0, -10], [4, -10]], hasNodes: [] },
+                
+                // Branches
+                { points: [[4, 5], [4, 10]], hasNodes: [1] },
+                { points: [[8, 0], [12, 0], [12, 5]], hasNodes: [2] },
+                { points: [[4, -10], [4, -15]], hasNodes: [] },
+                { points: [[8, -5], [12, -5], [12, -10]], hasNodes: [2] },
+            ];
 
-                    // Add node at junction
-                    if (Math.random() > 0.5) {
-                        const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
-                        node.position.set(x, y, 0);
-                        group.add(node);
-                    }
-                }
-
+            circuits.forEach(circuit => {
+                const points = circuit.points.map(p => new THREE.Vector3(p[0], p[1], 0));
                 const geometry = new THREE.BufferGeometry().setFromPoints(points);
                 const line = new THREE.Line(geometry, lineMaterial.clone());
                 group.add(line);
-            }
+
+                // Add nodes
+                circuit.hasNodes.forEach(idx => {
+                    if (points[idx]) {
+                        const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
+                        node.position.copy(points[idx]);
+                        node.userData.pulseOffset = Math.random() * Math.PI * 2;
+                        group.add(node);
+                    }
+                });
+            });
+
+            // Add extra nodes at intersections
+            const nodePositions = [
+                [0, 10], [0, 5], [0, 0], [0, -5], [0, -10],
+                [4, 10], [4, 5], [4, 0], [4, -5], [4, -10],
+                [8, 10], [8, 5], [8, 0], [8, -5], [8, -10],
+            ];
+
+            nodePositions.forEach(pos => {
+                const node = new THREE.Mesh(nodeGeometry, nodeMaterial.clone());
+                node.position.set(pos[0], pos[1], 0);
+                node.userData.pulseOffset = Math.random() * Math.PI * 2;
+                group.add(node);
+            });
 
             return group;
         }
 
-        const circuitGroup = createCircuitPattern();
-        circuitGroup.position.z = -5;
-        scene.add(circuitGroup);
+        const circuitBoard = createCircuitBoard();
+        circuitBoard.position.set(42, 0, -8);
+        circuitBoard.rotation.y = -0.3;
+        scene.add(circuitBoard);
 
-        // Store circuit nodes for animation
-        const circuitNodes = [];
-        circuitGroup.traverse((child) => {
-            if (child instanceof THREE.Mesh) {
-                circuitNodes.push(child);
+        // Second circuit in background
+        const circuitBoard2 = createCircuitBoard();
+        circuitBoard2.position.set(50, 5, -18);
+        circuitBoard2.rotation.y = -0.2;
+        circuitBoard2.scale.set(0.8, 0.8, 0.8);
+        circuitBoard2.children.forEach(child => {
+            if (child.material) {
+                child.material.opacity *= 0.4;
             }
         });
+        scene.add(circuitBoard2);
 
-        // ==========================================
-        // Layer 6: Glowing Geometric Shapes
-        // ==========================================
-        const geometricShapes = [];
-        const shapeCount = Math.floor(8 * particleMultiplier);
-        const shapeColors = [0x00bcd4, 0x26c6da, 0x4dd0e1];
+        // ============================================
+        // BACKGROUND: Subtle grid / depth elements
+        // ============================================
+        function createBackgroundGrid() {
+            const geometry = new THREE.BufferGeometry();
+            const positions = [];
 
-        for (let i = 0; i < shapeCount; i++) {
-            const width = 1 + Math.random() * 3;
-            const height = 1 + Math.random() * 2;
-            const geometry = new THREE.PlaneGeometry(width, height);
-            const edges = new THREE.EdgesGeometry(geometry);
+            // Horizontal lines
+            for (let y = -30; y <= 30; y += 5) {
+                positions.push(-60, y, -40, 60, y, -40);
+            }
 
-            const color = shapeColors[Math.floor(Math.random() * shapeColors.length)];
+            // Vertical lines
+            for (let x = -60; x <= 60; x += 10) {
+                positions.push(x, -30, -40, x, 30, -40);
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
             const material = new THREE.LineBasicMaterial({
-                color: color,
+                color: 0x0a2040,
                 transparent: true,
-                opacity: 0.6 + Math.random() * 0.3
+                opacity: 0.3
             });
 
-            const line = new THREE.LineSegments(edges, material);
-            line.position.x = (Math.random() - 0.5) * 60;
-            line.position.y = (Math.random() - 0.5) * 40;
-            line.position.z = -10 + Math.random() * 20;
-            line.rotation.z = Math.random() * Math.PI * 0.25;
-
-            scene.add(line);
-
-            geometricShapes.push({
-                mesh: line,
-                rotationSpeed: (Math.random() - 0.5) * 0.01,
-                floatSpeed: 0.3 + Math.random() * 0.5,
-                floatAmount: 0.5 + Math.random() * 0.5,
-                originalY: line.position.y,
-                phase: Math.random() * Math.PI * 2,
-                pulseSpeed: 0.5 + Math.random()
-            });
+            return new THREE.LineSegments(geometry, material);
         }
 
-        // ==========================================
-        // Layer 7: Bokeh Light Particles
-        // ==========================================
-        function createBokehTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            const ctx = canvas.getContext('2d');
+        const bgGrid = createBackgroundGrid();
+        scene.add(bgGrid);
 
-            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            gradient.addColorStop(0.2, 'rgba(224, 255, 255, 0.8)');
-            gradient.addColorStop(0.5, 'rgba(200, 255, 255, 0.3)');
-            gradient.addColorStop(1, 'rgba(200, 255, 255, 0)');
-
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, 64, 64);
-
-            return new THREE.CanvasTexture(canvas);
-        }
-
-        const bokehTexture = createBokehTexture();
-        const bokehParticles = [];
-        const bokehCount = Math.floor(25 * particleMultiplier);
-
-        const bokehPositions = [];
-        const bokehSizes = [];
-        const bokehData = [];
-
-        for (let i = 0; i < bokehCount; i++) {
-            const x = (Math.random() - 0.5) * 80;
-            const y = (Math.random() - 0.5) * 50;
-            const z = -30 + Math.random() * 50;
-            bokehPositions.push(x, y, z);
-
-            const size = 0.5 + Math.random() * 1.5;
-            bokehSizes.push(size);
-
-            bokehData.push({
-                originalX: x,
-                originalY: y,
-                driftSpeedX: (Math.random() - 0.5) * 0.01,
-                driftSpeedY: (Math.random() - 0.5) * 0.01,
-                pulseSpeed: 0.5 + Math.random(),
-                pulseAmount: 0.2 + Math.random() * 0.3,
-                phase: Math.random() * Math.PI * 2,
-                baseSize: size
-            });
-        }
-
-        const bokehGeometry = new THREE.BufferGeometry();
-        bokehGeometry.setAttribute('position', new THREE.Float32BufferAttribute(bokehPositions, 3));
-        bokehGeometry.setAttribute('size', new THREE.Float32BufferAttribute(bokehSizes, 1));
-
-        const bokehMaterial = new THREE.PointsMaterial({
-            map: bokehTexture,
-            size: 2,
-            transparent: true,
-            opacity: 0.6,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-            sizeAttenuation: true
-        });
-
-        const bokehPoints = new THREE.Points(bokehGeometry, bokehMaterial);
-        scene.add(bokehPoints);
-
-        // ==========================================
+        // ============================================
         // Mouse Interaction
-        // ==========================================
+        // ============================================
         let mouseX = 0;
         let mouseY = 0;
         let targetMouseX = 0;
@@ -663,118 +613,65 @@
             targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
         });
 
-        // ==========================================
+        // ============================================
         // Animation Loop
-        // ==========================================
+        // ============================================
         function animate() {
             requestAnimationFrame(animate);
 
             const time = performance.now() * 0.001;
 
-            // Smooth mouse following
-            mouseX += (targetMouseX - mouseX) * 0.05;
-            mouseY += (targetMouseY - mouseY) * 0.05;
+            // Smooth mouse movement
+            mouseX += (targetMouseX - mouseX) * 0.03;
+            mouseY += (targetMouseY - mouseY) * 0.03;
 
-            // Camera parallax
-            camera.position.x = mouseX * 2;
-            camera.position.y = mouseY * 2;
-            camera.lookAt(0, 0, 0);
+            // Subtle camera movement
+            camera.position.x = mouseX * 4;
+            camera.position.y = mouseY * 3;
+            camera.lookAt(5, 0, 0);
 
-            // Update binary particles
-            binaryParticles.forEach(({ points, layer, particleData }) => {
-                const positions = points.geometry.attributes.position.array;
-
-                for (let i = 0; i < particleData.length; i++) {
-                    const data = particleData[i];
-                    const idx = i * 3;
-
-                    // Upward drift
-                    positions[idx + 1] += data.speedY;
-
-                    // Horizontal sway
-                    positions[idx] = data.originalX + Math.sin(time * data.swaySpeed + data.phase) * data.swayAmount;
-
-                    // Reset when out of bounds
-                    if (positions[idx + 1] > 35) {
-                        positions[idx + 1] = -35;
-                        data.originalX = (Math.random() - 0.5) * 80;
-                        positions[idx] = data.originalX;
-                    }
-                }
-
-                points.geometry.attributes.position.needsUpdate = true;
+            // Animate light beams
+            lightBeams.forEach((beam, i) => {
+                beam.material.uniforms.intensity.value = 
+                    beam.material.uniforms.intensity.value * 0.5 + 
+                    (0.4 + Math.sin(time * beam.userData.speed + i) * 0.3) * 0.5;
             });
 
-            // Update code sprites
-            codeSprites.forEach(({ sprite, speedX, speedY, oscillationSpeed, oscillationAmount, phase }) => {
-                sprite.position.x += speedX;
-                sprite.position.y += Math.sin(time * oscillationSpeed + phase) * oscillationAmount * 0.1;
+            // Animate flares
+            flares.forEach((flare, i) => {
+                const pulse = 1 + Math.sin(time * 2 + i * 0.5) * 0.2;
+                flare.scale.set(
+                    flare.userData.baseSize * pulse,
+                    flare.userData.baseSize * pulse,
+                    1
+                );
+                flare.material.opacity = 0.6 + Math.sin(time * 1.5 + i) * 0.3;
+            });
 
-                // Wrap around
-                if (sprite.position.x > 50) {
-                    sprite.position.x = -50;
-                    sprite.position.y = (Math.random() - 0.5) * 50;
+            // Animate data blocks
+            dataBlocks.forEach((block, i) => {
+                block.position.y = block.userData.baseY + Math.sin(time * 0.5 + i * 0.3) * 0.3;
+            });
+
+            // Animate circuit nodes
+            circuitBoard.children.forEach((child, i) => {
+                if (child.isMesh && child.userData.pulseOffset !== undefined) {
+                    child.material.opacity = 0.5 + Math.sin(time * 3 + child.userData.pulseOffset) * 0.4;
                 }
             });
 
-            // Update light streaks
-            lightStreaks.forEach(({ mesh, speed, length }) => {
-                mesh.position.x += speed;
-
-                // Reset when off screen
-                if (mesh.position.x > 60) {
-                    mesh.position.x = -60 - length;
-                    mesh.position.y = (Math.random() - 0.5) * 40;
+            circuitBoard2.children.forEach((child, i) => {
+                if (child.isMesh && child.userData.pulseOffset !== undefined) {
+                    child.material.opacity = 0.2 + Math.sin(time * 2.5 + child.userData.pulseOffset) * 0.15;
                 }
             });
 
-            // Update circuit nodes (pulse effect)
-            circuitNodes.forEach((node, i) => {
-                const pulse = 0.5 + 0.5 * Math.sin(time * 2 + i * 0.5);
-                node.material.opacity = 0.4 + pulse * 0.6;
-                node.scale.setScalar(0.8 + pulse * 0.4);
-            });
-
-            // Update geometric shapes
-            geometricShapes.forEach(({ mesh, rotationSpeed, floatSpeed, floatAmount, originalY, phase, pulseSpeed }) => {
-                mesh.rotation.z += rotationSpeed;
-                mesh.position.y = originalY + Math.sin(time * floatSpeed + phase) * floatAmount;
-
-                // Opacity pulse
-                const pulse = 0.6 + 0.3 * Math.sin(time * pulseSpeed + phase);
-                mesh.material.opacity = pulse;
-            });
-
-            // Update bokeh particles
-            const bokehPositions = bokehPoints.geometry.attributes.position.array;
-
-            bokehData.forEach((data, i) => {
-                const idx = i * 3;
-
-                // Slow drift
-                bokehPositions[idx] += data.driftSpeedX;
-                bokehPositions[idx + 1] += data.driftSpeedY;
-
-                // Wrap around
-                if (bokehPositions[idx] > 45) bokehPositions[idx] = -45;
-                if (bokehPositions[idx] < -45) bokehPositions[idx] = 45;
-                if (bokehPositions[idx + 1] > 30) bokehPositions[idx + 1] = -30;
-                if (bokehPositions[idx + 1] < -30) bokehPositions[idx + 1] = 30;
-            });
-
-            bokehPoints.geometry.attributes.position.needsUpdate = true;
-
-            // Size/opacity pulsing for bokeh (overall effect)
-            const bokehPulse = 0.5 + 0.2 * Math.sin(time * 0.5);
-            bokehMaterial.opacity = bokehPulse;
-
-            // Render
             composer.render();
         }
 
-        // ==========================================
-        // Window Resize Handler
-        // ==========================================
+        // ============================================
+        // Window Resize
+        // ============================================
         window.addEventListener('resize', () => {
             const width = window.innerWidth;
             const height = window.innerHeight;
@@ -784,7 +681,6 @@
 
             renderer.setSize(width, height);
             composer.setSize(width, height);
-            bloomPass.resolution.set(width, height);
         });
 
         // Start animation
